@@ -14,8 +14,8 @@
   ],
   "scripts": {
     "debug": "debug=1 node src/index.js --silent",
-    "build": "npm run build:src",
-    "build:src": "browserify --node --no-bundle-external --standalone ytSearch -t [ babelify --presets [ @babel/preset-env ] ] src/index.js -o dist/yt-search.js 2>&1 | wooster",
+    "build": "node init && npm run build:src",
+    "build:src": "node init && browserify --node --no-bundle-external --standalone ytSearch -t [ babelify --presets [ @babel/preset-env ] ] src/index.js -o dist/yt-search.js 2>&1 | wooster",
     "prepublishOnly": "npm test",
     "test:production": "node test/test.js | faucet",
     "test:util": "node test/test-get-scripts.js",
